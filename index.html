@@ -1599,54 +1599,88 @@ body[data-preview] .pair19{display:block}
  #variant [role=group] button{padding-inline:4px}
  #variant .ws-wrap{width:calc(100% - 12px)}
 }
+/* The toolbar stays live while the complete storefront dissolves underneath. */
+@media(prefers-reduced-motion:no-preference){
+ :root{view-transition-name:none}
+ #page{view-transition-name:store;background:white}
+ ::view-transition{clip-path:inset(48px 0 0)}
+ ::view-transition,::view-transition-group(store),::view-transition-image-pair(store),
+ ::view-transition-old(store),::view-transition-new(store){pointer-events:none}
+ ::view-transition-group(store),::view-transition-new(store){animation:none;mix-blend-mode:normal}
+ ::view-transition-old(store){
+   z-index:1;mix-blend-mode:normal;height:auto;transform:translateY(var(--old-store-offset,0px));
+   animation:brand-out .46s cubic-bezier(.4,0,.2,1) both
+ }
+ @keyframes brand-out{from{opacity:1}to{opacity:0}}
+}
 /* Alex Marketplace, using the same structure as WarStory. */
-body.alex-store{--ws-green:#800001;--ws-hover:#943f40;--ws-accent:#98252a;--ws-pale:#f6f6f6;--ws-line:#ddd;--ws-muted:#636363}
-.alex-store #page{--green:#800001;--dot:#bdbdbd}
-.alex-store #showcase:has([data-gallery=perspective]){--picked:#800001;--dot:#bdbdbd;background:#f6f6f6}
-.alex-store #page .ws-head nav.ws-nav,.alex-store #showcase .action,.alex-store #page .ws-arrivals .add-to-cart a.button,.alex-store #page .ws-head #lot-catalog-btn{background:#800001!important}
-.alex-store #page .ws-head #lot-catalog-btn:hover,.alex-store #showcase .action:hover,.alex-store #page .ws-arrivals .add-to-cart a.button:hover{background:#98252a!important}
-.alex-store #page .ws-head .ws-top .ws-brand img{display:block;width:115px;height:52px;max-width:none;object-fit:contain}
-.alex-store #page .ws-head .ws-search button img{display:block}
-.alex-store #page .mobile-catalog:after{background:#a65758}
-.alex-store #page .ws-head .ws-menu{gap:26px}
-.alex-store #page .ws-head .ws-head-contacts{gap:23px}
-.alex-store #page .ws-action-icon .member-face,.alex-store #page .buy-again svg path{stroke:#800001}
-.alex-store #page :is(.ws-cart-count,.ws-wishlist-count){background:#98252a}
-.alex-store #page .ws-arrivals .thumbnail-and-details small{background:#98252a!important}
-.alex-store #page .ws-arrivals h2{color:#515151}
-.alex-store #page .ws-arrivals .demo-heart svg{color:#aaa}
-.alex-store #page .ws-arrivals .ws-more-card a{background:#f6f6f6;color:#800001}
-.alex-store #page .ws-arrivals .ws-more-card a:before{background:#ebebeb}
-.alex-store #page :is(.count19,.buy-again){background:#f6f6f6}
-.alex-store #page .unit+.unit:before,.alex-store #page .basket-grid i{background:#dedede}
-.alex-store #page .buy-again{color:#242424}
-.alex-store #page .buy-again:hover,.alex-store #page .sale19 .link19:hover{background:#efe8e8}
-.alex-store #page :is(.basket-copy small,.unit-label,.lot-caption span){color:#636363}
-.alex-store #page .lot-caption strong{color:#353535}
-.alex-store #showcase .message p{color:#515151}
-.alex-store #showcase .movie .behind{background:#e3e3e3}
-.alex-store #showcase .mark33{left:calc(76.178% - 227.816px);top:calc(50% - 135.485px);rotate:-22.7deg;transform-origin:0 0}
-.alex-store #showcase[data-slide="2"] .mark33{top:calc(50% - 127.485px)}
+body.ws-alex{--ws-green:#800001;--ws-hover:#943f40;--ws-accent:#98252a;--ws-pale:#f6f6f6;--ws-line:#ddd;--ws-muted:#636363}
+.ws-alex #page{--green:var(--ws-green);--dot:#bdbdbd;--ws-ease:cubic-bezier(.34,.08,.2,1)}
+.ws-alex #page .ws-archive :is(.ws-results a,.ws-results-nav button){background:var(--ws-pale)}
+.ws-alex #page .ws-archive .ws-results-nav button:enabled:is(:hover,:focus-visible),
+.ws-alex #page .ws-head .ws-actions>a:is(:hover,:focus-visible),
+.ws-alex #page .ws-arrivals .demo-heart:is(:hover,:focus-visible),
+.ws-alex #page .ws-search form button:focus-visible{background:#efe8e8;color:var(--ws-green)}
+.ws-alex #page .ws-results a:focus-visible span{background:var(--ws-green);color:white}
+.ws-alex #page .ws-head .ws-lot-count,.ws-alex #ws-picks .pickTitle{color:var(--ws-muted)}
+.ws-alex #ws-picks h2{color:var(--ws-green)}
+.ws-alex #page .ws-arrivals .ws-lot-card :is(.ws-sku,.auc-tax-loop){color:var(--ws-muted)!important}
+.ws-alex #page .ws-top .ws-actions>a:has(.ws-cart-count)+a:before{background:var(--ws-line)}
+.ws-alex #page .ws-search form:focus-within{border-color:var(--ws-green)!important;box-shadow:0 0 0 2px #80000126!important}
+.ws-alex #page .pair-wrap :focus-visible{outline-color:#b65252}
+.ws-alex #showcase .item33.open33:after{background:linear-gradient(transparent 8%,#151515f2)}
+.ws-alex #showcase .meta33{color:#ddd}
+.ws-alex #showcase .play{background:#ffffff4d}
+@media(prefers-reduced-motion:no-preference){
+ .ws-alex #page :is(.ws-results a span,.ws-results-nav button,.ws-actions>a,.demo-heart,.ws-btn,.ws-menu a,.ws-footer-links a,.ws-arrivals .button){transition:background-color .26s,color .26s}
+}
+.ws-alex #showcase:has([data-gallery=perspective]){--picked:#800001;--dot:#bdbdbd;background:#f6f6f6}
+.ws-alex #page .ws-head nav.ws-nav,.ws-alex #showcase .action,.ws-alex #page .ws-arrivals .add-to-cart a.button,.ws-alex #page .ws-head #lot-catalog-btn{background:#800001!important}
+.ws-alex #page .ws-head #lot-catalog-btn:hover,.ws-alex #showcase .action:hover,.ws-alex #page .ws-arrivals .add-to-cart a.button:hover{background:#98252a!important}
+.ws-alex #page .ws-head .ws-top .ws-brand img{display:block;width:115px;height:52px;max-width:none;object-fit:contain}
+.ws-alex #page .ws-head .ws-search button img{display:block}
+.ws-alex #page .mobile-catalog:after{background:#a65758}
+.ws-alex #page .ws-head .ws-menu{gap:26px}
+.ws-alex #page .ws-head .ws-head-contacts{gap:23px}
+.ws-alex #page .ws-action-icon .member-face,.ws-alex #page .buy-again svg path{stroke:#800001}
+.ws-alex #page :is(.ws-cart-count,.ws-wishlist-count){background:#98252a}
+.ws-alex #page .ws-arrivals .thumbnail-and-details small{background:#98252a!important}
+.ws-alex #page .ws-arrivals h2{color:#515151}
+.ws-alex #page .ws-arrivals .demo-heart svg{color:#aaa}
+.ws-alex #page .ws-arrivals .ws-more-card a{background:#f6f6f6;color:#800001}
+.ws-alex #page .ws-arrivals .ws-more-card a:before{background:#ebebeb}
+.ws-alex #page :is(.count19,.buy-again){background:#f6f6f6}
+.ws-alex #page .unit+.unit:before,.ws-alex #page .basket-grid i{background:#dedede}
+.ws-alex #page .buy-again{color:#242424}
+.ws-alex #page .buy-again:is(:hover,:focus-visible),.ws-alex #page .sale19 .link19:hover{background:#efe8e8}
+.ws-alex #page :is(.basket-copy small,.unit-label,.lot-caption span){color:#636363}
+.ws-alex #page #showcase .lot-caption{color:var(--ws-muted)}
+.ws-alex #page #showcase .lot-caption strong{color:#353535}
+.ws-alex #showcase .message p{color:#515151}
+.ws-alex #showcase .movie .behind{background:#e3e3e3}
+.ws-alex #showcase .mark33{left:calc(76.178% - 227.816px);top:calc(50% - 135.485px);rotate:-22.7deg;transform-origin:0 0}
+.ws-alex #showcase[data-slide="2"] .mark33{top:calc(50% - 127.485px)}
 @media(min-width:1200px){
- .alex-store #page .ws-head .ws-top .ws-brand{flex-basis:163px}
+ .ws-alex #page .ws-head .ws-top .ws-brand{flex-basis:163px}
 }
 @media(min-width:769px){
- .alex-store #showcase .action{width:184px}
- .alex-store #showcase .action[target]{width:228px}
- .alex-store #showcase .action[href="#ws-picks"]{width:200px}
+ .ws-alex #showcase .action{width:184px}
+ .ws-alex #showcase .action[target]{width:228px}
+ .ws-alex #showcase .action[href="#ws-picks"]{width:200px}
 }
 @media(max-width:768px){
- .alex-store #page .ws-head .ws-top .ws-brand{flex-basis:75px}
- .alex-store #page .ws-head .ws-top .ws-brand img{height:34px;width:75px}
- .alex-store #page .ws-head .ws-menu{gap:28px}
- .alex-store #page .ws-head .ws-lot-count{color:#636363}
- .alex-store #page #showcase .mark33{left:calc(50% - 161px);top:-49px;width:236px;height:307px}
- .alex-store #page .sale19 .link19:hover{background:#98252a}
- .alex-store #page .unit-label{font-size:clamp(9px,3.15cqw,11px)}
+ .ws-alex #page .ws-head .ws-top .ws-brand{flex-basis:75px}
+ .ws-alex #page .ws-head .ws-top .ws-brand img{height:34px;width:75px}
+ .ws-alex #page .ws-head .ws-menu{gap:28px}
+ .ws-alex #page .ws-head .ws-search form{box-shadow:0 0 0 1px var(--ws-line)}
+ .ws-alex #page .ws-head .ws-tabs{border-color:var(--ws-line)}
+ .ws-alex #page #showcase .mark33{left:calc(50% - 161px);top:-49px;width:236px;height:307px}
+ .ws-alex #page .sale19 .link19:is(:hover,:focus-visible){background:#98252a}
+ .ws-alex #page .unit-label{font-size:clamp(9px,3.15cqw,11px)}
 }
 @media(max-width:350px){
- .alex-store #page .ws-head .ws-top .ws-brand{flex-basis:60px}
- .alex-store #page .ws-head .ws-top .ws-brand img{width:60px;height:auto}
+ .ws-alex #page .ws-head .ws-top .ws-brand{flex-basis:60px}
+ .ws-alex #page .ws-head .ws-top .ws-brand img{width:60px;height:auto}
 }
 </style></head><body class="ws-preview"><div id="variant"><div class="ws-wrap">
 <div id="brand-mode" role="group" aria-label="Сайт">
@@ -2714,13 +2748,22 @@ sale@alexmp.com </a></span><br>
   let account=!study&&query.get('user')==='member'?'member':'guest';
   let brand=!study&&query.get('brand')==='alexmp'?'alexmp':'warstory';
   let switchTimer;
-  function showStore(animate){
+  function showStore(){
     const previous=current;
+    // Equivalent sections may be at different offsets in the two catalogues.
+    let anchor,offset;
+    if(previous!==stores[brand]&&scrollY>0){
+      const line=Math.min(innerHeight*.32,260);
+      for(const selector of ['footer','.ws-archive','.ws-categories','.ws-arrivals','.pair-wrap']){
+        const top=previous.querySelector(selector)?.getBoundingClientRect().top;
+        if(top<=line){anchor=selector;offset=top;break}
+      }
+    }
     current=stores[brand];
     const english=brand==='alexmp';
     document.documentElement.lang=english?'en':'ru';
     document.title=english?'AlexMP · Live auction':'WarStory Auction · Открытый аукцион';
-    document.body.classList.toggle('alex-store',english);
+    document.body.classList.toggle('ws-alex',english);
     if(previous!==current){
       document.body.classList.remove('account-ready');
       previous.replaceWith(current);
@@ -2737,23 +2780,51 @@ sale@alexmp.com </a></span><br>
       initStore();
       for(const img of resume.querySelectorAll('img'))img.decode().catch(()=>{});
     }else if(previous!==current)current.dispatchEvent(new Event('storechange'));
-    if(animate&&previous!==current&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      current.querySelector('.ws-home').animate([{opacity:.42,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
-        {duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+    if(anchor){
+      const top=current.querySelector(anchor).getBoundingClientRect().top;
+      window.scrollBy({top:top-offset,behavior:'instant'});
     }
+  }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let transition,fade;
+  function switchBrand(){
+    transition?.skipTransition();
+    fade?.cancel();
+    if(reduced.matches){showStore();return}
+    if(document.startViewTransition){
+      transition=document.startViewTransition(()=>{
+        const y=scrollY;
+        showStore();
+        // Keep the outgoing image at its original screen position.
+        document.documentElement.style.setProperty('--old-store-offset',(scrollY-y)+'px');
+      });
+      // A second click can interrupt capture before the first frame.
+      transition.ready.catch(()=>{});
+      return;
+    }
+    // Older browsers fade both sides of the swap, including the header and footer.
+    fade=current.animate({opacity:[1,0]},{duration:160,easing:'ease-in',fill:'forwards'});
+    fade.onfinish=()=>{
+      fade.cancel();
+      showStore();
+      fade=current.animate({opacity:[0,1]},{duration:230,easing:'ease-out'});
+    };
   }
   for(const group of strip.querySelectorAll('[role=group]')){
     const modes=[...group.querySelectorAll('button')];
     modes.forEach((mode,i)=>{
       mode.onclick=()=>{
-        if(mode.getAttribute('aria-pressed')==='true')return;
+        if(mode.dataset.brand===brand||mode.dataset.user===account)return;
         if(mode.dataset.user){
           document.body.classList.add('account-ready');
           clearTimeout(switchTimer);
           switchTimer=setTimeout(()=>document.body.classList.remove('account-ready'),500);
           account=mode.dataset.user;
-        }else brand=mode.dataset.brand;
-        showStore(true);
+          showStore();
+        }else{
+          brand=mode.dataset.brand;
+          switchBrand();
+        }
         const url=new URL(location.href);
         for(const [key,value] of [['user',account==='member'?account:''],['brand',brand==='alexmp'?brand:'']]){
           if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
@@ -2768,7 +2839,7 @@ sale@alexmp.com </a></span><br>
       };
     });
   }
-  showStore(false);
+  showStore();
 
 })();</script><!-- Montserrat
 Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat) Montserrat-Italic[wght].ttf: Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
